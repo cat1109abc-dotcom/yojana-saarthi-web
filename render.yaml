@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: yojana-saarthi
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: SARVAM_API_KEY
+        sync: false # you paste this in the Render dashboard; never commit it
+      - key: SARVAM_ORG_ID
+        value: 019e9105-ceca-7cef-8937-b9e80290f743
+      - key: SARVAM_WORKSPACE_ID
+        value: 019e9105-cefc-724b-9aa6-dd3d84310c9a
+      - key: SARVAM_APP_ID
+        value: Yojana-Saar-96bd8800-43dd
+      - key: MAX_CALLS_PER_IP_PER_HOUR
+        value: "6"
+      - key: MAX_CALLS_PER_DAY
+        value: "200"
+      - key: MAX_CALL_MINUTES
+        value: "8"

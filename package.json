@@ -1,0 +1,19 @@
+{
+  "name": "yojana-saarthi-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live voice helpline for the Rajarshi Chhatrapati Shahu Maharaj Merit Scholarship (11th & 12th), powered by a Sarvam Samvaad voice agent.",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/app.js --bundle --minify --format=esm --target=es2020 --outfile=public/app.js",
+    "start": "node server.js",
+    "dev": "npm run build && node --env-file=.env server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "esbuild": "^0.24.0",
+    "sarvam-conv-ai-sdk": "0.0.42"
+  }
+}
